@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumê Cosméticos</title>
+<meta name="claude:search" content="Site de exemplo de uma loja de maquiagem para lábios, com catálogo visual de glosses, bálsamos, batons, lápis e kits desenhados em ilustração. A pessoa filtra o catálogo, escolhe a cor de cada produto, adiciona à sacola e usa um buscador de tom. Visual rosa com tipografia pesada, parecido com uma loja Shopify de cosméticos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident, warm beauty storefront
+   IDEA a gloss packaging box: blush pink carton, cocoa cap, product printed big
+   PICTURE drawn products (gloss, batom, bálsamo, lápis) recoloured live by each shade
+   COLOUR blush #f6c6d2 ground, cocoa #3a1f1d ink, raspberry #b5476a accent
+   TYPE Archivo Black display + Manrope text
+   LAYOUT laptop: product scene left, title right; phone: title, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fff7f9,#1c1110);--blush:light-dark(#f6c6d2,#3a2224);--soft:light-dark(#fbe3ea,#2a1a1a);--ink:light-dark(#3a1f1d,#fbe3ea);--mute:light-dark(#7a5552,#d2aeb0);--acc:light-dark(#b5476a,#f08aa9);--card:light-dark(#ffffff,#271817);--line:light-dark(#efd2da,#4a2f30);--cocoa:#3a1f1d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.promo{background:var(--cocoa);color:#fbe3ea;text-align:center;font-size:13px;font-weight:700;padding:7px 16px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--blush) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+.nav nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--acc)}
+.logo{font-size:30px;text-decoration:none}
+.tools{justify-self:end;display:flex;gap:6px;align-items:center}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;position:relative}
+.ib:hover{background:var(--soft)}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.count{position:absolute;top:4px;right:2px;background:var(--acc);color:#fff;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.ticker{background:var(--acc);color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:800}
+.ticker div{display:inline-block;padding:7px 0;animation:roll 32s linear infinite}
+.ticker span{margin-inline:22px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--blush)}
+.scene{position:relative;min-height:520px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.hcopy{padding:clamp(32px,5vw,80px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.hcopy h1{font-size:clamp(40px,5.6vw,72px)}
+.hcopy h1 em{font-style:normal;color:var(--acc)}
+.hcopy p{margin:0;font-size:17px;max-width:30em}
+.small{font-size:13px;color:var(--mute)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:none;font-weight:800;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.stars{color:var(--acc);letter-spacing:2px}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center;padding-block:32px;border-bottom:1px solid var(--line)}
+.trust svg{width:26px;height:26px;fill:none;stroke:var(--acc);stroke-width:1.7}
+.trust b{display:block;font-size:15px;margin-top:4px}
+.trust span{font-size:13px;color:var(--mute)}
+.head{text-align:center;margin-bottom:28px}
+.head h2{font-size:clamp(30px,4vw,46px)}
+.head p{margin:8px auto 0;color:var(--mute);max-width:36em}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat{position:relative;aspect-ratio:4/5;border:0;border-radius:6px;overflow:hidden;padding:0;background:var(--blush)}
+.cat.dk,.tile.dk{background:#3a1f1d}
+.cat svg{width:100%;height:100%}
+.cat span,.badge{position:absolute;background:#fff;color:#3a1f1d;font-weight:800;font-size:13px;border-radius:999px}
+.cat span{bottom:16px;left:50%;transform:translateX(-50%);padding:8px 22px;white-space:nowrap}
+.cat:hover svg{transform:scale(1.04)}.cat svg{transition:transform .4s}
+.shop{background:var(--soft)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.tile{position:relative;aspect-ratio:1;background:var(--blush)}
+.tile svg{width:100%;height:100%}
+.badge{top:12px;left:12px;padding:4px 12px;font-size:12px}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{font-size:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:800;white-space:nowrap}
+.price s{color:var(--mute);font-weight:600;font-size:13px;margin-left:6px}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--line);padding:0}
+.dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.add{margin-top:auto;min-height:44px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px}
+.add:hover{background:var(--acc);color:#fff}
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.finder h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
+.q{margin-top:22px}.q b{display:block;margin-bottom:10px;font-size:15px}
+.skins{display:flex;gap:10px;flex-wrap:wrap}
+.skin{width:48px;height:48px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}
+.skin[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+.result{background:var(--blush);border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden}
+.result svg{width:100%;aspect-ratio:1}
+.result div{padding:24px 24px 24px 0;display:flex;flex-direction:column;gap:10px}
+.result h3{font-size:26px}
+.story{background:var(--cocoa);color:#fbe3ea;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.story h2{font-size:clamp(30px,4vw,46px);color:#f6c6d2}
+.story p{max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.facts div{border-top:2px solid #f6c6d2;padding-top:12px}
+.facts b{font-family:"Archivo Black",sans-serif;font-size:clamp(28px,3vw,40px);display:block;color:#f6c6d2}
+.news{background:var(--blush);text-align:center}
+.news form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.news input{font:inherit;font-size:16px;min-height:48px;width:min(100%,340px);border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 20px}
+footer{background:var(--cocoa);color:#e9c9cf;font-size:14px}
+.cols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+footer h4{margin:0 0 10px;color:#fff;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer .logo{color:#f6c6d2}
+.legal{border-top:1px solid #5a3a38;margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.shade{position:absolute;inset:0;background:rgba(30,12,12,.45);border:0;width:100%}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);display:flex;flex-direction:column}
+.panel header{position:static;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--blush)}
+.panel h2{font-size:24px}
+.items{flex:1;overflow:auto;padding:12px 20px;display:grid;gap:12px;align-content:start}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.it .tile{border-radius:6px;width:72px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--card)}
+.sum{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1}
+@media(max-width:900px){.nav nav.l{display:none}.nav{grid-template-columns:auto 1fr}.nav .logo{order:-1}.nav nav.r{display:none}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.finder,.story{grid-template-columns:minmax(0,1fr)}.hero .scene{order:2;min-height:360px}.hero .hcopy{order:1}.hero .btns{order:3}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.result{grid-template-columns:minmax(0,1fr)}.result div{padding:0 20px 20px}.facts{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.info{padding:12px}.info h3{font-size:16px}.dot{width:24px;height:24px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+<linearGradient id="gv" y1="0" y2="1" x1="0" x2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+
+<div class="promo">Frete grátis em compras acima de R$ 150</div>
+<header><div class="nav">
+  <nav class="l"><a href="#catalogo" data-f="gloss">Glosses</a><a href="#catalogo" data-f="balm">Bálsamos</a><a href="#catalogo" data-f="lip">Batons</a></nav>
+  <a class="logo" href="#topo" aria-label="Lumê, início">LUMÊ.</a>
+  <div class="tools"><nav class="r"><a href="#catalogo" data-f="pencil">Lápis</a> &nbsp; <a href="#catalogo" data-f="kit">Kits</a> &nbsp; <a href="#historia">Nossa história</a></nav>
+    <a class="ib" href="#catalogo" aria-label="Buscar no catálogo"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="ib" id="bagBtn" aria-label="Abrir sacola"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count">0</span></button>
+  </div>
+</div></header>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<main id="topo">
+<section class="hero">
+  <div class="scene" id="scene" role="img" aria-label="Gloss Espelho, batom e bálsamo Lumê sobre um pedestal rosa"></div>
+  <div class="hcopy">
+    <p class="small"><b>Mais vendido · Gloss Espelho</b></p>
+    <h1>Lábios que brilham, <em>sem grudar.</em></h1>
+    <p>Glosses, bálsamos, batons e lápis pensados para todos os tons de pele. Brilho espelhado, textura confortável, o dia inteiro.</p>
+    <div class="btns"><button class="btn solid" id="heroBuy">Comprar o gloss · R$ 59</button><a class="btn" href="#tom">Encontrar meu tom</a></div>
+    <p class="small"><span class="stars">★★★★★</span> 4,8/5 · mais de 900 avaliações (exemplo)</p>
+  </div>
+</section>
+
+<div class="band wrap trust">
+  <div><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>Frete grátis</b><span>Acima de R$ 150 · 2 a 5 dias úteis</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><b>Vegano e sem perfume</b><span>Nunca testado em animais</span></div>
+  <div><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Pagamento seguro</b><span>Pix, cartão em até 3x sem juros</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 9h12a4 4 0 0 1 0 8H9"/><path d="m8 5-4 4 4 4"/></svg><b>Troca em 30 dias</b><span>Produto lacrado</span></div>
+</div>
+
+<section class="band wrap" id="linha">
+  <div class="head"><h2>Tudo para os seus lábios</h2><p>Quatro texturas, uma mesma paleta de nudes, rosados e frutados.</p></div>
+  <div class="cats" id="cats"></div>
+</section>
+
+<section class="band shop" id="catalogo"><div class="wrap">
+  <div class="head"><h2>Catálogo</h2><p>Toque nas bolinhas para ver cada cor no produto.</p></div>
+  <div class="bar">
+    <div class="tabs" id="tabs" role="group" aria-label="Filtrar por categoria"></div>
+    <label class="small">Ordenar <select id="sort"><option value="pop">Mais vendidos</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option></select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band wrap finder" id="tom">
+  <div>
+    <h2>Encontre o seu tom</h2>
+    <p>Duas perguntas e a gente indica a cor que mais combina com você.</p>
+    <div class="q"><b>Qual tom de pele é mais parecido com o seu?</b><div class="skins" id="skins"></div></div>
+    <div class="q"><b>Que efeito você quer?</b><div class="tabs" id="fx"></div></div>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section class="band story" id="historia"><div>
+  <h2>Feita por quem passa gloss no ônibus.</h2>
+  <p>A Lumê nasceu de uma pergunta simples: por que o brilho bonito sempre gruda no cabelo? Reformulamos tudo com óleos vegetais e polímeros leves, testamos cada cor em peles do claro ao retinto e mantivemos o preço justo.</p>
+  <a class="btn" href="#catalogo" style="border-color:#f6c6d2;color:#f6c6d2">Ver o catálogo</a>
+</div>
+<div class="facts">
+  <div><b>18</b>cores na linha</div>
+  <div><b>0%</b>parabenos e perfume</div>
+  <div><b>100%</b>fórmulas veganas</div>
+</div></section>
+
+<section class="band news">
+  <h2 style="font-size:clamp(28px,3.6vw,40px)">Ganhe 10% na primeira compra</h2>
+  <p>Lançamentos, cores novas e tutoriais rápidos, uma vez por mês.</p>
+  <form id="news"><input id="email" type="email" required placeholder="seu@email.com" aria-label="E-mail"><button class="btn solid">Quero o cupom</button></form>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="#topo" style="font-size:34px">LUMÊ.</a><p>Maquiagem para lábios, vegana e para todos os tons.</p><p>Atendimento: (11) 5555-0142<br>oi@lume-exemplo.com.br</p></div>
+    <div><h4>Loja</h4><ul><li><a href="#catalogo" data-f="gloss">Glosses</a></li><li><a href="#catalogo" data-f="balm">Bálsamos</a></li><li><a href="#catalogo" data-f="lip">Batons</a></li><li><a href="#catalogo" data-f="kit">Kits</a></li></ul></div>
+    <div><h4>Ajuda</h4><ul><li>Entregas e prazos</li><li>Trocas e devoluções</li><li>Guia de cores</li><li>Perguntas frequentes</li></ul></div>
+    <div><h4>Siga</h4><ul><li>Instagram</li><li>TikTok</li><li>Pinterest</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Lumê Cosméticos · marca e loja de exemplo</span><span>Produtos, preços e avaliações são fictícios.</span></div>
+</div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="shade" id="shade" aria-label="Fechar sacola"></button>
+  <div class="panel" role="dialog" aria-label="Sacola">
+    <header><h2>Sua sacola</h2><button class="ib" id="close" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="items" id="items"></div>
+    <div class="sum" id="sum"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D='#3a1f1d', $=s=>document.querySelector(s);
+const lt=(c,p)=>`color-mix(in srgb,${c} ${p}%,#fff)`;
+const shadow=(cx,rx)=>`<ellipse cx="${cx}" cy="232" rx="${rx}" ry="6" fill="#000" opacity=".14"/>`;
+const brand=(x,y,s,f)=>`<text x="${x}" y="${y}" transform="rotate(90 ${x} ${y})" text-anchor="middle" dominant-baseline="middle" font-family="Archivo Black,Impact,sans-serif" font-size="${s}" fill="${f}">LUMÊ.</text>`;
+const P={
+  gloss:c=>`${shadow(100,40)}<rect x="76" y="18" width="48" height="92" rx="7" fill="${D}"/><rect x="83" y="24" width="7" height="80" rx="3" fill="#fff" opacity=".16"/><rect x="74" y="106" width="52" height="8" fill="#26120f"/><rect x="72" y="112" width="56" height="120" rx="9" fill="${c}"/><rect x="96" y="114" width="8" height="96" rx="4" fill="#000" opacity=".1"/><rect x="72" y="112" width="56" height="120" rx="9" fill="url(#gl)"/>${brand(100,176,17,D)}`,
+  lip:c=>`${shadow(100,44)}<path d="M82 124V72q0-10 9-16l27-14v82z" fill="${c}"/><path d="M82 124V72q0-10 9-16l27-14v82z" fill="url(#gl)"/><rect x="78" y="118" width="44" height="24" rx="3" style="fill:${lt(c,30)}"/><rect x="72" y="140" width="56" height="92" rx="6" fill="#f2b9c7"/><rect x="72" y="140" width="56" height="92" rx="6" fill="url(#gl)"/>${brand(100,186,16,D)}`,
+  balm:c=>`${shadow(100,58)}<rect x="48" y="150" width="104" height="80" rx="14" fill="${c}"/><rect x="48" y="150" width="104" height="80" rx="14" fill="url(#gl)"/><ellipse cx="100" cy="152" rx="52" ry="10" style="fill:${lt(c,75)}"/><g transform="rotate(-14 110 110)"><rect x="56" y="88" width="112" height="44" rx="12" fill="${D}"/><rect x="62" y="92" width="100" height="8" rx="4" fill="#fff" opacity=".14"/><text x="112" y="118" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="18" fill="#f6c6d2">LUMÊ.</text></g>`,
+  pencil:c=>`${shadow(104,52)}${[[-8,82],[7,112]].map(([r,x])=>`<g transform="rotate(${r} ${x+9} 130)"><rect x="${x}" y="56" width="18" height="172" rx="3" style="fill:${lt(c,55)}"/><rect x="${x}" y="56" width="18" height="172" rx="3" fill="url(#gl)"/><path d="M${x} 56l9-34 9 34z" fill="#e9c6aa"/><path d="M${x+6} 33l3-11 3 11z" fill="${c}"/>${brand(x+9,150,11,D)}</g>`).join('')}`,
+  kit:cs=>`${shadow(100,70)}${cs.map((c,i)=>`<g transform="translate(${i*54-14} 88) scale(.6)">${P.gloss(c).replace(/<ellipse[^>]*>/,'')}</g>`).join('')}`
+};
+const art=(t,c,bg)=>`<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${P[t](c)}</svg>`;
+
+const PRODUCTS=[
+ {id:'g1',t:'gloss',n:'Gloss Espelho',p:59,pop:1,tag:'Mais vendido',dk:1,s:[['Nude Rosado','#d98c8f'],['Amora','#8e3249'],['Mel','#c98a5e'],['Cristal','#f1c9cf']]},
+ {id:'g2',t:'gloss',n:'Gloss Plump',p:65,pop:5,tag:'Novo',s:[['Pitanga','#d9534f'],['Rosê','#e7a3ad'],['Cacau','#7b4436']]},
+ {id:'g3',t:'gloss',n:'Óleo Gloss',p:54,pop:8,s:[['Cereja','#b5304a'],['Pêssego','#f0a58c']]},
+ {id:'b1',t:'balm',n:'Bálsamo Manteiga',p:42,pop:3,tag:'−12%',old:48,s:[['Chocolate','#6e3b2e'],['Morango','#d5617a'],['Incolor','#f3d6c8']]},
+ {id:'b2',t:'balm',n:'Bálsamo Noturno',p:49,pop:9,dk:1,s:[['Lavanda','#b99ac8'],['Baunilha','#ead2b2']]},
+ {id:'l1',t:'lip',n:'Batom Cremoso',p:62,pop:2,s:[['Terracota','#a44b3a'],['Rosa Antigo','#c07783'],['Vinho','#6b1f30'],['Coral','#e06a5a']]},
+ {id:'l2',t:'lip',n:'Batom Matte Leve',p:62,pop:6,dk:1,s:[['Canela','#9a5a44'],['Framboesa','#b13a62'],['Nude Café','#8c5a4c']]},
+ {id:'l3',t:'lip',n:'Batom Balm',p:58,pop:10,s:[['Goiaba','#e17b84'],['Ameixa','#7d3448']]},
+ {id:'p1',t:'pencil',n:'Lápis Contorno',p:39,pop:4,tag:'Mais vendido',s:[['Nude','#b47a6a'],['Marrom','#6e3f33'],['Rosa','#c86a7c']]},
+ {id:'p2',t:'pencil',n:'Lápis Universal',p:39,pop:11,dk:1,s:[['Transparente','#e8c2c0'],['Cacau','#58302a']]},
+ {id:'k1',t:'kit',n:'Kit Trio Gloss',p:149,old:177,pop:7,tag:'Melhor oferta',s:[['Nudes','#d98c8f|#c98a5e|#f1c9cf'],['Frutados','#8e3249|#d9534f|#b5304a']]},
+ {id:'k2',t:'kit',n:'Kit Contorno Perfeito',p:119,old:139,pop:12,dk:1,s:[['Do claro','#f1c9cf|#e7a3ad|#d98c8f'],['Ao escuro','#7b4436|#6e3b2e|#8e3249']]}
+];
+const CATS=[['all','Todos'],['gloss','Glosses'],['balm','Bálsamos'],['lip','Batons'],['pencil','Lápis'],['kit','Kits']];
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+const draw=(t,c)=>art(t,t==='kit'?c.split('|'):c);
+let filter='all', sort='pop', pick={}, bag=[];
+try{bag=JSON.parse(localStorage.getItem('lume-bag')||'[]')}catch(e){}
+
+$('#tick').innerHTML=Array(4).fill(['Vegano','Não gruda','Testado em todos os tons','Entrega em 48 h nas capitais','Sem perfume']).flat().map(w=>`<span>${w}</span>•`).join('');
+$('#scene').innerHTML=`<svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMax slice"><rect width="600" height="520" fill="var(--blush)"/><path d="M150 520V230a150 150 0 0 1 300 0v290z" fill="var(--acc)" opacity=".22"/><circle cx="470" cy="110" r="46" fill="#fff" opacity=".35"/><path d="M40 470q90-60 200-20t240-10" stroke="var(--acc)" stroke-width="26" stroke-linecap="round" fill="none" opacity=".5"/><ellipse cx="300" cy="470" rx="190" ry="30" fill="#3a1f1d"/><rect x="110" y="400" width="380" height="70" fill="#3a1f1d"/><ellipse cx="300" cy="400" rx="190" ry="30" fill="#5a3330"/><g transform="translate(150 98) scale(1.25)">${P.gloss('#d98c8f')}</g><g transform="translate(330 208) rotate(8 100 120) scale(.82)">${P.lip('#a44b3a')}</g><g transform="translate(46 264) scale(.66)">${P.balm('#6e3b2e')}</g></svg>`;
+
+$('#cats').innerHTML=[['gloss','Glosses','#d98c8f',1],['balm','Bálsamos','#6e3b2e'],['lip','Batons','#c07783'],['pencil','Lápis','#b47a6a']].map(([t,n,c,dk])=>`<button class="cat${dk?' dk':''}" data-f="${t}">${art(t,c)}<span>${n}</span></button>`).join('');
+$('#tabs').innerHTML=CATS.map(([k,n])=>`<button class="tab" data-tab="${k}" aria-pressed="${k===filter}">${n}</button>`).join('');
+
+function renderGrid(){
+  const list=PRODUCTS.filter(p=>filter==='all'||p.t===filter).sort((a,b)=>sort==='asc'?a.p-b.p:sort==='desc'?b.p-a.p:a.pop-b.pop);
+  $('#grid').innerHTML=list.map(p=>{const i=pick[p.id]||0,[sn,sc]=p.s[i];return `<article class="card"><div class="tile${p.dk?' dk':''}">${draw(p.t,sc)}${p.tag?`<span class="badge">${p.tag}</span>`:''}</div><div class="info"><div class="row"><h3>${p.n}</h3><span class="price">${brl(p.p)}${p.old?`<s>${brl(p.old)}</s>`:''}</span></div><span class="small">Cor: <b>${sn}</b></span><div class="sw">${p.s.map(([n,c],j)=>`<button class="dot" data-id="${p.id}" data-i="${j}" aria-label="${n}" aria-pressed="${j===i}" style="background:${c.includes('|')?`linear-gradient(90deg,${c.split('|').join(',')})`:c}"></button>`).join('')}</div><button class="add" data-add="${p.id}">Adicionar à sacola</button></div></article>`}).join('');
+}
+function setFilter(f){filter=f;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===f));renderGrid()}
+
+const save=()=>{try{localStorage.setItem('lume-bag',JSON.stringify(bag))}catch(e){}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+function add(id,i){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const e=bag.find(b=>b.id===id&&b.i===i);e?e.q++:bag.push({id,i,q:1});save();renderBag();toast(`${p.n} · ${p.s[i][0]} adicionado`)}
+function renderBag(){
+  bag=bag.filter(b=>PRODUCTS.some(p=>p.id===b.id)&&b.q>0);
+  const n=bag.reduce((a,b)=>a+b.q,0),tot=bag.reduce((a,b)=>a+PRODUCTS.find(p=>p.id===b.id).p*b.q,0),free=150;
+  $('#count').textContent=n;
+  $('#items').innerHTML=bag.length?bag.map((b,k)=>{const p=PRODUCTS.find(x=>x.id===b.id),s=p.s[b.i]||p.s[0];return `<div class="it"><div class="tile${p.dk?' dk':''}">${draw(p.t,s[1])}</div><div><b>${p.n}</b><div class="small">${s[0]} · ${brl(p.p)}</div></div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Diminuir">−</button><b>${b.q}</b><button data-q="${k}" data-d="1" aria-label="Aumentar">+</button></div></div>`}).join(''):'<p class="small">Sua sacola está vazia. Que tal um gloss?</p>';
+  $('#sum').innerHTML=`<span class="small">${tot>=free?'Você ganhou frete grátis!':`Faltam <b>${brl(free-tot)}</b> para o frete grátis`}</span><div class="meter"><i style="width:${Math.min(100,tot/free*100)}%"></i></div><div class="row"><b>Total</b><b class="price">${brl(tot)}</b></div><button class="add" id="checkout" ${bag.length?'':'disabled'}>Finalizar compra</button>`;
+}
+const openBag=o=>{$('#drawer').classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o);if(o)$('#close').focus()};
+
+const SKINS=[['Clara','#f3d3bd'],['Média clara','#e2b08c'],['Média','#c68a62'],['Morena','#9a6142'],['Retinta','#5e3524']];
+const FX=[['natural','Natural'],['rosado','Rosado'],['intenso','Intenso']];
+const REC={natural:[['g1',3],['g1',0],['g1',2],['g2',2],['b1',0]],rosado:[['g2',1],['l3',0],['l1',1],['l2',1],['g1',1]],intenso:[['g3',0],['l1',3],['l1',0],['l1',2],['l2',1]]};
+let skin=2,fx='natural';
+$('#skins').innerHTML=SKINS.map(([n,c],i)=>`<button class="skin" data-skin="${i}" aria-label="${n}" title="${n}" style="background:${c}"></button>`).join('');
+$('#fx').innerHTML=FX.map(([k,n])=>`<button class="tab" data-fx="${k}">${n}</button>`).join('');
+function renderFinder(){
+  document.querySelectorAll('[data-skin]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.skin===skin));
+  document.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===fx));
+  const [id,i]=REC[fx][skin],p=PRODUCTS.find(x=>x.id===id),[sn,sc]=p.s[i];
+  $('#result').innerHTML=`${art(p.t,sc)}<div><span class="small">Para pele ${SKINS[skin][0].toLowerCase()}, efeito ${fx}</span><h3>${p.n} em ${sn}</h3><span class="price">${brl(p.p)}</span><button class="add" data-add="${id}" data-ai="${i}">Adicionar à sacola</button></div>`;
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.f){setFilter(t.dataset.f);if(t.tagName==='BUTTON')$('#catalogo').scrollIntoView()}
+  else if(t.dataset.tab)setFilter(t.dataset.tab);
+  else if(t.dataset.i!==undefined&&t.dataset.id){pick[t.dataset.id]=+t.dataset.i;renderGrid()}
+  else if(t.dataset.add)add(t.dataset.add,t.dataset.ai!==undefined?+t.dataset.ai:(pick[t.dataset.add]||0));
+  else if(t.dataset.q!==undefined){bag[+t.dataset.q].q+=+t.dataset.d;save();renderBag()}
+  else if(t.dataset.skin!==undefined){skin=+t.dataset.skin;renderFinder()}
+  else if(t.dataset.fx){fx=t.dataset.fx;renderFinder()}
+  else if(t.id==='heroBuy')add('g1',0);
+  else if(t.id==='bagBtn')openBag(true);
+  else if(t.id==='close'||t.id==='shade')openBag(false);
+  else if(t.id==='checkout')toast('Esta é uma loja de exemplo: nenhum pedido é feito.');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openBag(false)});
+$('#sort').addEventListener('change',e=>{sort=e.target.value;renderGrid()});
+$('#news').addEventListener('submit',e=>{e.preventDefault();toast('Cupom de exemplo: LUME10 (nenhum e-mail foi enviado)');e.target.reset()});
+renderGrid();renderBag();renderFinder();
+}
+</script>
+</body>
+</html>
